@@ -1,0 +1,17 @@
+.zero { display: grid; gap: 0.5rem; }
+.totals { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); }
+.totals strong { font-family: var(--display); font-size: 1.25rem; font-weight: 800; margin-left: 0.375rem; }
+.won strong { color: var(--gain); }
+.lost strong { color: var(--loss); }
+
+/* Wins grow left from the zero mark and losses grow right. A night that adds
+   up to $0 is symmetrical. */
+.track { display: grid; grid-template-columns: 1fr 2px 1fr; align-items: center; height: 14px; }
+.half { display: flex; height: 8px; }
+.half:first-child { justify-content: end; }
+.bar { height: 100%; transition: width 0.3s ease-out; }
+.half:first-child .bar { background: var(--gain); border-radius: 4px 0 0 4px; }
+.half:last-child .bar { background: var(--loss); border-radius: 0 4px 4px 0; }
+.mark { height: 100%; background: var(--text); }
+.verdict { font-weight: 600; }
+.verdict[data-off='true'] { color: var(--loss); }

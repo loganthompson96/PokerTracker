@@ -1,0 +1,28 @@
+.header { max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 0; display: flex; align-items: center; gap: 1.5rem; }
+.brand { color: inherit; font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; white-space: nowrap; }
+.user { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.me { display: flex; align-items: center; gap: 0.5rem; min-width: 0; min-height: 44px; padding-right: 0.25rem; color: var(--muted); text-decoration: none; border-radius: var(--radius-control); }
+.me:hover .name, .me[aria-current='page'] .name { color: var(--chalk); text-decoration: underline; }
+/* The player's own suit, on a tiny white card. */
+.chip { display: grid; place-items: center; width: 1.625rem; height: 2.25rem; border-radius: 5px; background: var(--card); color: var(--ink); font-size: 1rem; flex: none; }
+.chip > [data-red='true'] { color: var(--red-suit); }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 5.5rem; }
+@media (min-width: 30rem) { .name { max-width: 9rem; } }
+.logout { min-height: 40px; padding: 0 0.75rem; background: transparent; color: inherit; border: 1px solid var(--muted); border-radius: var(--radius-control); cursor: pointer; white-space: nowrap; }
+.main { max-width: 44rem; margin: 0 auto; padding: 1.75rem 1rem calc(6rem + env(safe-area-inset-bottom)); }
+
+/* Navigation sits on a darker band of the felt: at the bottom on phones, within
+   reach of a thumb, and across the top on wider screens. */
+.nav { position: fixed; inset: auto 0 0; z-index: 1; display: flex; background: var(--rail); padding-bottom: env(safe-area-inset-bottom); }
+.nav a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 58px; color: var(--muted); font-weight: 600; text-decoration: none; border-top: 3px solid transparent; }
+.nav a[aria-current='page'] { color: var(--chalk); border-top-color: var(--chalk); }
+
+@media (min-width: 48rem) {
+  .bar { background: var(--rail); }
+  .header { padding: 0.5rem 1rem; min-height: 60px; gap: 1rem; }
+  .user { flex: none; }
+  .nav { position: static; background: none; padding: 0; gap: 0.25rem; }
+  .nav a { flex: none; min-height: 60px; padding: 0 0.75rem; border-top: 0; border-bottom: 3px solid transparent; }
+  .nav a[aria-current='page'] { border-bottom-color: var(--chalk); }
+  .main { padding: 2.5rem 1rem 4rem; }
+}

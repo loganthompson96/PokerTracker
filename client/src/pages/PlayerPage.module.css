@@ -1,0 +1,8 @@
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+.stat { display: flex; flex-direction: column-reverse; gap: 0.125rem; }
+.stat dt { color: var(--muted); font-size: 0.875rem; }
+.stat dd { font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1.05; }
+.stat dd .money { font-weight: 800; }
+.chart { position: relative; height: 240px; }
+.date { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.625rem; }
+@media (min-width: 48rem) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

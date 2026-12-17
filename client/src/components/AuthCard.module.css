@@ -1,0 +1,5 @@
+.wrap { min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem 1rem; }
+.inner { width: min(23rem, 100%); display: grid; gap: 1.5rem; }
+.brand { font-size: 3rem; }
+/* The one place a card is dealt onto the felt. */
+.card { display: grid; gap: 1.125rem; padding: 1.5rem; border-radius: var(--radius-card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }

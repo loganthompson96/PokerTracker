@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: poker-tracker
+    runtime: node
+    plan: free
+    # NODE_ENV=production would otherwise skip the packages that build the client.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      # Neon's direct connection string, entered in the Render dashboard. See README.md.
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,13 @@
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; }
+.toggle { display: flex; border: 1px solid var(--muted); border-radius: var(--radius-control); overflow: hidden; }
+.toggle label { position: relative; display: flex; align-items: center; min-height: 42px; padding: 0 0.875rem; font-weight: 650; cursor: pointer; color: var(--muted); }
+.toggle input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.toggle label:has(:checked) { background: var(--gain); color: var(--ink); }
+.toggle label:last-child:has(:checked) { background: var(--loss); }
+/* Nothing entered yet, so do not make it look like a result. */
+.toggle[data-blank='true'] label:has(:checked) { background: rgb(255 255 255 / 0.1); color: var(--text); }
+.toggle label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -4px; }
+.amount { position: relative; }
+.amount::before { content: '$'; position: absolute; left: 0.75rem; top: 0; line-height: 44px; color: #5b6a63; }
+.amount input { width: 100%; min-height: 44px; padding: 0.5rem 0.5rem 0.5rem 1.625rem; background: var(--card); color: var(--ink); border: 1px solid transparent; border-radius: var(--radius-control); font-variant-numeric: tabular-nums; }
+.amount input[aria-invalid='true'] { border-color: var(--loss); box-shadow: 0 0 0 1px var(--loss); }

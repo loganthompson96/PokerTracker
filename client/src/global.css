@@ -1,0 +1,120 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/figtree';
+
+/*
+ * A dealt hand. The page is the back of the deck, in the felt colour each
+ * player picks. Results are playing cards marked with each player's suit.
+ */
+:root {
+  color-scheme: dark;
+  --felt: #1f2e78;
+  --chalk: #ffffff;
+  --card: #ffffff;
+  --ink: #16161f;
+  --red-suit: #b3261e;
+
+  /* Roles, remapped on card stock by .onCard */
+  --text: var(--chalk);
+  --muted: rgb(255 255 255 / 0.78);
+  --line: rgb(255 255 255 / 0.22);
+  --gain: #ffe08a;
+  --loss: #ffc2c2;
+  --link: var(--chalk);
+  --focus: var(--chalk);
+
+  --rail: color-mix(in srgb, var(--felt) 62%, black);
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --display: 'Fraunces Variable', Georgia, serif;
+}
+
+/* The felts a player can choose. All are dark enough for white text. */
+:root[data-felt='green'] { --felt: #17543d; }
+:root[data-felt='red'] { --felt: #6e1a26; }
+:root[data-felt='purple'] { --felt: #44266a; }
+:root[data-felt='black'] { --felt: #23262b; }
+
+.onCard {
+  --text: var(--ink);
+  --muted: #4a4a5c;
+  --line: #dcdce4;
+  --gain: #17663f;
+  --loss: #b3261e;
+  --link: var(--ink);
+  --focus: #2b3ea8;
+  background: var(--card);
+  color: var(--text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The back of the deck: a fine lattice over the felt. */
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--felt);
+  background-image:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.06) 0 2px, transparent 2px 14px);
+  color: var(--text);
+  font: 400 1rem/1.5 'Figtree Variable', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: 2.75rem;
+  font-weight: 900;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* 16px keeps iOS from zooming in on focus. */
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

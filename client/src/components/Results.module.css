@@ -1,0 +1,9 @@
+.hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: 0.75rem; }
+/* A slight tilt each way, as if dealt by hand. */
+.hand > li:nth-child(odd) .card { transform: rotate(-1.5deg); }
+.hand > li:nth-child(even) .card { transform: rotate(1.25deg); }
+.name { color: var(--muted); font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; text-decoration: none; }
+.name:hover { text-decoration: underline; }
+/* The whole card opens the player's page. */
+.name::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.amount { line-height: 1.1; }

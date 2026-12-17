@@ -1,0 +1,13 @@
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: 0.5rem; padding: 0.875rem 0; border-top: 1px solid var(--line); align-items: center; }
+.row:first-child { border-top: 0; }
+.name { grid-column: 1 / -1; font-weight: 650; overflow-wrap: anywhere; }
+.rebuys { width: 100%; min-height: 44px; padding: 0.5rem; text-align: center; background: var(--card); color: var(--ink); border: 1px solid transparent; border-radius: var(--radius-control); }
+.rebuyLabel { display: grid; gap: 0.125rem; font-size: 0.75rem; color: var(--muted); text-align: center; }
+.rebuyLabel span { line-height: 1; }
+.footer { position: sticky; bottom: calc(58px + env(safe-area-inset-bottom)); display: grid; gap: 0.875rem; margin: 0 -1rem; padding: 1rem; background: var(--rail); border-top: 1px solid var(--line); }
+@media (min-width: 48rem) {
+  .row { grid-template-columns: minmax(0, 1fr) 17rem 4.5rem; }
+  .name { grid-column: auto; }
+  .footer { bottom: 0; }
+}

@@ -1,0 +1,16 @@
+.suit { font-family: 'Segoe UI Symbol', 'Apple Symbols', system-ui, sans-serif; font-variant-emoji: text; line-height: 1; }
+:global(.onCard) .suit[data-red='true'] { color: var(--red-suit); }
+
+.card { position: relative; display: grid; grid-template-rows: auto 1fr auto; border-radius: var(--radius-card); box-shadow: 0 6px 16px rgb(0 0 0 / 0.35); }
+.corner { font-size: 1.125rem; }
+.flipped { justify-self: end; transform: rotate(180deg); }
+.face { display: grid; align-content: center; min-width: 0; container-type: inline-size; }
+/* An amount on a card fills at most the card's width, however long it is. */
+.face .fit { font-size: min(var(--max), 100cqi / var(--ems)); }
+
+.small { min-height: 8.5rem; padding: 0.5rem 0.625rem; }
+.small .face { align-content: end; gap: 0.125rem; }
+
+.large { width: min(15rem, 100%); aspect-ratio: 5 / 7; padding: 0.875rem; }
+.large .corner { font-size: 1.75rem; }
+.large .face { justify-items: center; text-align: center; gap: 0.25rem; }

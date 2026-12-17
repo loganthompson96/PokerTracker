@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+poker.db
+.pgdata/
+poker-backup*.json
+.neon
